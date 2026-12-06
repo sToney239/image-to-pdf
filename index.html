@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Image to PDF</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#22352e;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center;padding:36px 20px}main{width:min(100%,660px)}.tag{font-size:12px;letter-spacing:2px;color:#537465;margin:0 0 14px}h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;font-weight:650}.intro{margin:0 0 28px;color:#6c756f;font-size:15px;line-height:1.8}.card{background:white;border:1px solid #dfe5de;border-radius:22px;padding:24px;box-shadow:0 12px 40px #243a2410}.zone{position:relative;min-height:310px;border:2px dashed #c8d5c9;border-radius:14px;background:#fafcf9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}.zone:hover,.zone.drag{background:#edf6ee;border-color:#648d70}.zone:focus-visible,button:focus-visible{outline:3px solid #8bbc97;outline-offset:4px}.icon{width:56px;height:56px;border-radius:16px;background:#e6f0e6;display:grid;place-items:center;color:#457254}.icon svg{width:28px;height:28px}.prompt{font-size:18px;font-weight:600}.hint{font-size:13px;color:#788079;line-height:1.9}.hint kbd{font-family:inherit;background:white;border:1px solid #dce3db;border-radius:4px;padding:2px 5px;color:#536458}#preview{display:none;max-width:100%;max-height:270px;object-fit:contain;border-radius:6px;background:white}.zone.loaded{padding:16px;gap:10px}.zone.loaded .empty{display:none}.zone.loaded #preview{display:block}.replace{display:none;font-size:12px;color:#6c756f}.zone.loaded .replace{display:block}.info{min-height:24px;margin:18px 0 8px;font-size:13px;color:#5b685f;overflow-wrap:anywhere}#status{font-size:13px;line-height:1.6;min-height:23px;color:#65806d;margin:0 0 16px}#status.error{color:#b44336}.actions{display:flex;gap:12px}button{font:inherit;border-radius:10px;padding:13px 18px;cursor:pointer;border:1px solid #dfe5de;background:white;color:#5b685f}.save{flex:1;background:#2e6144;color:white;border-color:#2e6144;font-weight:600}.save:hover:not(:disabled){background:#245237}button:disabled{cursor:default;opacity:.45}.foot{margin:20px 0 0;text-align:center;font-size:12px;color:#7b847d;line-height:1.8}.small{font-size:12px;color:#8a928b;margin-top:8px}@media(max-width:480px){body{padding:24px 16px}h1{font-size:30px}.card{padding:16px}.zone{min-height:260px;padding:18px}.prompt{font-size:16px}}
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#22352e;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center;padding:36px 20px}main{width:min(100%,660px)}.tag{font-size:12px;letter-spacing:2px;color:#537465;margin:0 0 14px}h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;font-weight:650}.intro{margin:0 0 28px;color:#6c756f;font-size:15px;line-height:1.8}.card{background:white;border:1px solid #dfe5de;border-radius:22px;padding:24px;box-shadow:0 12px 40px #243a2410}.zone{position:relative;min-height:310px;border:2px dashed #c8d5c9;border-radius:14px;background:#fafcf9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}.zone:hover,.zone.drag{background:#edf6ee;border-color:#648d70}.zone:focus-visible,button:focus-visible{outline:3px solid #8bbc97;outline-offset:4px}.icon{width:56px;height:56px;border-radius:16px;background:#e6f0e6;display:grid;place-items:center;color:#457254}.icon svg{width:28px;height:28px}.prompt{font-size:18px;font-weight:600}.hint{font-size:13px;color:#788079;line-height:1.9}.hint kbd{font-family:inherit;background:white;border:1px solid #dce3db;border-radius:4px;padding:2px 5px;color:#536458}.zone.loaded{padding:16px;gap:14px;justify-content:flex-start}.zone.loaded .empty{display:none}.pages{display:none;width:100%;max-height:420px;overflow-y:auto;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));padding:2px}.zone.loaded .pages{display:grid}.pages.single{grid-template-columns:minmax(0,1fr);justify-items:center}.page{position:relative;display:flex;flex-direction:column;gap:8px;background:white;border:1px solid #dfe5de;border-radius:10px;padding:8px;text-align:left;cursor:default}.pages.single .page{width:min(100%,340px)}.thumb-wrap{display:flex;align-items:center;justify-content:center;background:#fafcf9;border-radius:6px;overflow:hidden;height:124px}.pages.single .thumb-wrap{height:auto;min-height:140px;max-height:240px}.thumb{display:block;max-width:100%;max-height:100%;object-fit:contain;user-select:none}.pages.single .thumb{max-height:240px}.page-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#5b685f}.page-num{font-weight:600;color:#2e6144;white-space:nowrap}.page-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#788079;font-size:11px;flex:1}.page-actions{display:flex;gap:4px}.page-btn{padding:2px 7px;border-radius:6px;font-size:12px;line-height:1.4;border:1px solid #dfe5de;background:#fafcf9;color:#536458}.page-btn:hover:not(:disabled){background:#edf6ee;border-color:#648d70}.page-btn.remove:hover:not(:disabled){background:#fdf0ee;border-color:#d8978f;color:#b44336}.add-more{display:none;font:inherit;font-size:12px;color:#536458;background:#edf6ee;border:1px dashed #9ab9a1;border-radius:999px;padding:7px 14px;cursor:pointer}.add-more:hover{background:#e1f0e3;border-color:#648d70}.zone.loaded .add-more{display:inline-flex;align-items:center;gap:6px}.info{min-height:24px;margin:18px 0 8px;font-size:13px;color:#5b685f;overflow-wrap:anywhere}#status{font-size:13px;line-height:1.6;min-height:23px;color:#65806d;margin:0 0 16px}#status.error{color:#b44336}.actions{display:flex;gap:12px}button{font:inherit;border-radius:10px;padding:13px 18px;cursor:pointer;border:1px solid #dfe5de;background:white;color:#5b685f}.save{flex:1;background:#2e6144;color:white;border-color:#2e6144;font-weight:600}.save:hover:not(:disabled){background:#245237}button:disabled{cursor:default;opacity:.45}.foot{margin:20px 0 0;text-align:center;font-size:12px;color:#7b847d;line-height:1.8}.small{font-size:12px;color:#8a928b;margin-top:8px}@media(max-width:480px){body{padding:24px 16px}h1{font-size:30px}.card{padding:16px}.zone{min-height:260px;padding:18px}.prompt{font-size:16px}.pages{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.top .tag{margin:0}select{font:inherit;font-size:12px;color:#536458;background:white;border:1px solid #dfe5de;border-radius:8px;padding:7px 9px;max-width:150px}select:focus-visible{outline:3px solid #8bbc97;outline-offset:3px}
 </style>
 </head>
@@ -15,19 +15,19 @@
 <div class="top"><p class="tag" data-i18n="tag">ONE FILE · WORKS OFFLINE</p><select id="language" data-i18n-aria="language" aria-label="Interface language"><option value="auto" data-i18n="auto">Auto</option><option value="zh">中文</option><option value="ja">日本語</option><option value="en">English</option></select></div>
 <h1 data-i18n="title">Image to PDF</h1>
 <section class="card" data-i18n-aria="tool" aria-label="Image converter">
-<input id="file" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
-<div id="zone" class="zone" role="button" tabindex="0" data-i18n-aria="zone" aria-label="Choose, drop or paste an image">
+<input id="file" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png" multiple hidden>
+<div id="zone" class="zone" role="button" tabindex="0" data-i18n-aria="zone" aria-label="Choose, drop or paste images">
 <div class="icon empty" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg></div>
-<div class="prompt empty" data-i18n="prompt">Drop an image, or click to choose</div>
-<div class="hint empty"><span data-i18n="formats">Supports JPG / PNG</span><br><span data-i18n="pasteBefore">You can also press</span> <kbd id="pasteKey">Ctrl</kbd> + <kbd>V</kbd> <span data-i18n="pasteAfter">on this page to paste a screenshot or image</span></div>
-<img id="preview" alt="Preview of the current image">
-<div class="replace" data-i18n="replace">Click, drop or paste a new image to replace this one</div>
+<div class="prompt empty" data-i18n="prompt">Drop images, or click to choose</div>
+<div class="hint empty"><span data-i18n="formats">Supports JPG / PNG</span><br><span data-i18n="pasteBefore">You can also press</span> <kbd id="pasteKey">Ctrl</kbd> + <kbd>V</kbd> <span data-i18n="pasteAfter">on this page to paste screenshots or images</span></div>
+<div id="pages" class="pages"></div>
+<button type="button" id="addMore" class="add-more" data-i18n="addMore">Click, drop, or paste more images to add pages</button>
 </div>
 <div id="info" class="info">No image selected</div>
-<p id="status" role="status" aria-live="polite">Add an image, then use the button below to save it.</p>
+<p id="status" role="status" aria-live="polite">Add one or more images, then use the button below to save.</p>
 <div class="actions"><button id="save" class="save" data-i18n="save" disabled>Save PDF</button><button id="clear" data-i18n="clear" disabled>Clear</button></div>
 </section>
-<p class="foot"><span data-i18n="intro">Add one image and save it as a PDF. A new image replaces the current one.</span><br><span data-i18n="privacy">Images stay in your browser and are never uploaded.</span><br><span data-i18n="transparency">Transparent PNG backgrounds become white.</span><br><span data-i18n="footer">The PDF page follows the image proportions.</span></p>
+<p class="foot"><span data-i18n="intro">Add or paste one or more images and save them as a multi-page PDF.</span><br><span data-i18n="privacy">Images stay in your browser and are never uploaded.</span><br><span data-i18n="transparency">Transparent PNG backgrounds become white.</span><br><span data-i18n="footer">Each PDF page follows its image proportions.</span></p>
 </main>
 <script>
 /** @license
@@ -410,131 +410,448 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 
 const translations = {
   zh: {
-    title:'图片转 PDF', tag:'一个文件 · 离线使用', intro:'放入一张图片，保存为 PDF。新图片会替换当前图片。',
+    title:'图片转 PDF', tag:'一个文件 · 离线使用', intro:'添加或粘贴多张图片，按顺序合成为一个多页 PDF。',
     language:'界面语言', auto:'自动', tool:'图片转换工具', zone:'点击选择 JPG 或 PNG 图片，也可拖入或粘贴图片',
     prompt:'拖入图片，或点击这里选择', formats:'支持 JPG / PNG', pasteBefore:'也可以在此页面按', pasteAfter:'粘贴截图或图片',
-    preview:'当前待转换图片', replace:'点击或拖入新图片以替换 · 也可粘贴图片', save:'保存 PDF', clear:'清空',
-    privacy:'图片只在当前浏览器处理，不上传。', transparency:'PNG 的透明背景会转换为白色。', footer:'PDF 页面按图片比例生成。',
-    empty:'尚未选择图片', initial:'准备好图片后，点击下方按钮保存。', reading:'正在读取图片…', generating:'正在生成 PDF…',
-    ready:'PDF 已准备好，可以保存。', multi:'一次只处理一张，已使用第一张支持的图片。', downloaded:'已发起 PDF 下载，请查看浏览器下载列表或保存对话框。',
-    unsupported:'请选择 JPG 或 PNG 图片。', noImage:'没有找到 JPG 或 PNG 图片。', kept:'当前图片已保留。',
+    addMore:'点击、拖入或继续粘贴图片以追加页面', save:'保存 PDF', clear:'清空',
+    privacy:'图片只在当前浏览器处理，不上传。', transparency:'PNG 的透明背景会转换为白色。', footer:'PDF 每页尺寸按对应图片比例生成。',
+    empty:'尚未选择图片', initial:'添加图片后可继续粘贴或追加，最后点击下方按钮保存。', reading:'正在读取图片…', generating:'正在生成 PDF…',
+    ready:'PDF 已准备好，可以保存。', readyMulti:'已合成 {count} 页 PDF，可以保存。',
+    skippedUnsupported:'部分无法读取或不支持的文件已跳过。', downloaded:'已发起 PDF 下载，请查看浏览器下载列表或保存对话框。',
+    unsupported:'请选择 JPG 或 PNG 图片。', noImage:'没有找到 JPG 或 PNG 图片。', kept:'已保留现有图片。',
     noClipboard:'剪贴板里没有可读取的图片。请先截图，或复制图片本身，再回到页面粘贴。',
     failed:'转换失败：{reason}', invalid:'无法读取图片，请检查文件是否完整。', emptySize:'图片没有有效的尺寸。',
     tooLarge:'图片超过 5000 万像素，请缩小后重试。', noCanvas:'浏览器无法创建图片画布。', generic:'请换一张图片重试。',
-    pasted:'粘贴图片', fallback:'图片', pixels:'{width} × {height} 像素'
+    pasted:'粘贴图片', fallback:'图片', pixels:'{width} × {height} 像素',
+    pageCount:'已添加 {count} 张图片 · 将生成 {count} 页 PDF',
+    pageBadge:'第 {index} 页', moveLeft:'前移第 {index} 页', moveRight:'后移第 {index} 页', removePage:'移除第 {index} 页'
   },
   ja: {
-    title:'画像を PDF に変換', tag:'単一ファイル · オフライン対応', intro:'画像を1枚入れて PDF として保存。新しい画像を入れると、現在の画像が置き換わります。',
+    title:'画像を PDF に変換', tag:'単一ファイル · オフライン対応', intro:'画像を1枚以上追加または貼り付けて、順番に複数ページの PDF として保存します。',
     language:'表示言語', auto:'自動', tool:'画像変換ツール', zone:'クリックして JPG または PNG を選択、または画像をドロップ・貼り付け',
     prompt:'画像をドロップ、またはクリックして選択', formats:'JPG / PNG に対応', pasteBefore:'このページで', pasteAfter:'を押してスクリーンショットや画像を貼り付け',
-    preview:'変換する画像のプレビュー', replace:'クリック・ドロップ・貼り付けで画像を置き換え', save:'PDF を保存', clear:'クリア',
-    privacy:'画像はブラウザー内で処理され、アップロードされません。', transparency:'PNG の透明な背景は白に変換されます。', footer:'PDF のページは画像の縦横比に合わせます。',
-    empty:'画像が選択されていません', initial:'画像を入れたら、下のボタンで保存してください。', reading:'画像を読み込み中…', generating:'PDF を作成中…',
-    ready:'PDF の準備ができました。保存できます。', multi:'一度に処理できるのは1枚です。対応する最初の画像を使用しました。', downloaded:'PDF のダウンロードを開始しました。ダウンロード一覧または保存ダイアログをご確認ください。',
+    addMore:'クリック・ドロップ・貼り付けでページを追加', save:'PDF を保存', clear:'クリア',
+    privacy:'画像はブラウザー内で処理され、アップロードされません。', transparency:'PNG の透明な背景は白に変換されます。', footer:'PDF の各ページは対応する画像の縦横比に合わせます。',
+    empty:'画像が選択されていません', initial:'画像を追加した後も続けて貼り付けでき、下のボタンで保存できます。', reading:'画像を読み込み中…', generating:'PDF を作成中…',
+    ready:'PDF の準備ができました。保存できます。', readyMulti:'{count} ページの PDF が完成しました。保存できます。',
+    skippedUnsupported:'非対応または読み込めないファイルはスキップされました。', downloaded:'PDF のダウンロードを開始しました。ダウンロード一覧または保存ダイアログをご確認ください。',
     unsupported:'JPG または PNG 画像を選択してください。', noImage:'JPG または PNG 画像が見つかりません。', kept:'現在の画像は保持されています。',
     noClipboard:'クリップボードに読み取れる画像がありません。スクリーンショットを撮るか、画像そのものをコピーしてから貼り付けてください。',
     failed:'変換できませんでした：{reason}', invalid:'画像を読み取れません。ファイルが破損していないかご確認ください。', emptySize:'画像のサイズが無効です。',
     tooLarge:'画像が5,000万画素を超えています。縮小してから再試行してください。', noCanvas:'ブラウザーで画像の処理領域を作成できません。', generic:'別の画像で再試行してください。',
-    pasted:'貼り付けた画像', fallback:'画像', pixels:'{width} × {height} ピクセル'
+    pasted:'貼り付けた画像', fallback:'画像', pixels:'{width} × {height} ピクセル',
+    pageCount:'{count} 枚の画像を追加 · {count} ページの PDF を作成',
+    pageBadge:'{index} ページ目', moveLeft:'{index} ページ目を前へ移動', moveRight:'{index} ページ目を後ろへ移動', removePage:'{index} ページ目を削除'
   },
   en: {
-    title:'Image to PDF', tag:'ONE FILE · WORKS OFFLINE', intro:'Add one image and save it as a PDF. A new image replaces the current one.',
-    language:'Interface language', auto:'Auto', tool:'Image converter', zone:'Choose a JPG or PNG image, or drop or paste an image',
-    prompt:'Drop an image, or click to choose', formats:'Supports JPG / PNG', pasteBefore:'You can also press', pasteAfter:'on this page to paste a screenshot or image',
-    preview:'Preview of the current image', replace:'Click, drop or paste a new image to replace this one', save:'Save PDF', clear:'Clear',
-    privacy:'Images stay in your browser and are never uploaded.', transparency:'Transparent PNG backgrounds become white.', footer:'The PDF page follows the image proportions.',
-    empty:'No image selected', initial:'Add an image, then use the button below to save it.', reading:'Reading image…', generating:'Creating PDF…',
-    ready:'Your PDF is ready to save.', multi:'Only one image is processed at a time. The first supported image was used.', downloaded:'PDF download started. Check your browser downloads or save dialog.',
-    unsupported:'Please choose a JPG or PNG image.', noImage:'No JPG or PNG image was found.', kept:'Your current image has been kept.',
+    title:'Image to PDF', tag:'ONE FILE · WORKS OFFLINE', intro:'Add or paste one or more images and save them as a multi-page PDF.',
+    language:'Interface language', auto:'Auto', tool:'Image converter', zone:'Choose JPG or PNG images, or drop or paste images',
+    prompt:'Drop images, or click to choose', formats:'Supports JPG / PNG', pasteBefore:'You can also press', pasteAfter:'on this page to paste screenshots or images',
+    addMore:'Click, drop, or paste more images to add pages', save:'Save PDF', clear:'Clear',
+    privacy:'Images stay in your browser and are never uploaded.', transparency:'Transparent PNG backgrounds become white.', footer:'Each PDF page follows its image proportions.',
+    empty:'No image selected', initial:'Add one or more images, then use the button below to save.', reading:'Reading image…', generating:'Creating PDF…',
+    ready:'Your PDF is ready to save.', readyMulti:'Your {count}-page PDF is ready to save.',
+    skippedUnsupported:'Some unsupported or unreadable files were skipped.', downloaded:'PDF download started. Check your browser downloads or save dialog.',
+    unsupported:'Please choose a JPG or PNG image.', noImage:'No JPG or PNG image was found.', kept:'Your existing images have been kept.',
     noClipboard:'No readable image was found in the clipboard. Take a screenshot or copy the image itself, then paste it on this page.',
     failed:'Conversion failed: {reason}', invalid:'The image could not be read. Check that the file is not damaged.', emptySize:'The image has no valid dimensions.',
     tooLarge:'This image exceeds 50 megapixels. Resize it and try again.', noCanvas:'Your browser could not create an image canvas.', generic:'Please try another image.',
-    pasted:'Pasted image', fallback:'Image', pixels:'{width} × {height} pixels'
+    pasted:'Pasted image', fallback:'Image', pixels:'{width} × {height} pixels',
+    pageCount:'{count} images · {count} PDF pages',
+    pageBadge:'Page {index}', moveLeft:'Move page {index} earlier', moveRight:'Move page {index} later', removePage:'Remove page {index}'
   }
 };
 
-const zone=document.getElementById('zone'), input=document.getElementById('file'), preview=document.getElementById('preview');
-const info=document.getElementById('info'), status=document.getElementById('status'), save=document.getElementById('save'), clear=document.getElementById('clear'), languageSelect=document.getElementById('language');
-let generation=0, current=null, previewUrl=null, dragDepth=0, infoState=null;
-let statusState={key:'initial', error:false, kept:false, multi:false, reason:null};
-let language='en';
-const storageKey='image-to-pdf-language';
-function browserLanguage(){const primary=(navigator.language||navigator.languages?.[0]||'en').toLowerCase().split(/[-_]/)[0];return primary==='zh'?'zh':primary==='ja'?'ja':'en'}
-function t(key,params={}){return (translations[language][key]||translations.en[key]||key).replace(/\{(\w+)\}/g,(_,name)=>params[name]??'')}
-function renderInfo(){info.textContent=infoState?(infoState.name||t('pasted'))+(infoState.width?' · '+t('pixels',infoState):''):t('empty')}
-function renderStatus(){let text=t(statusState.key,{reason:statusState.reason?t(statusState.reason):''});if(statusState.multi)text=t('multi')+' '+text;if(statusState.kept)text+=' '+t('kept');status.textContent=text;status.classList.toggle('error',statusState.error)}
-function message(key,options={}){statusState={key,error:false,kept:false,multi:false,reason:null,...options};renderStatus()}
-function applyLanguage(){
-  language=languageSelect.value==='auto'?browserLanguage():languageSelect.value;
-  document.documentElement.lang=language==='zh'?'zh-CN':language;
-  document.title=t('title');
-  document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n)});
-  document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
-  preview.alt=t('preview');renderInfo();renderStatus();
-}
-try{const stored=localStorage.getItem(storageKey);if(['auto','zh','ja','en'].includes(stored))languageSelect.value=stored}catch{}
-languageSelect.addEventListener('change',()=>{try{localStorage.setItem(storageKey,languageSelect.value)}catch{}applyLanguage()});
-applyLanguage();
-if(/Mac|iPhone|iPad/.test(navigator.platform))document.getElementById('pasteKey').textContent='⌘';
+const zone = document.getElementById('zone'), input = document.getElementById('file'), pagesEl = document.getElementById('pages');
+const info = document.getElementById('info'), status = document.getElementById('status'), save = document.getElementById('save'), clear = document.getElementById('clear'), languageSelect = document.getElementById('language');
+let sessionGeneration = 0, pdfGeneration = 0, nextPageId = 1, pendingReads = 0, current = null, dragDepth = 0;
+let pages = [], addQueue = Promise.resolve();
+let statusState = { key:'initial', error:false, kept:false, skipped:false, count:0, reason:null };
+let language = 'en';
+const storageKey = 'image-to-pdf-language';
 
-function reset(){generation++;current=null;infoState=null;save.disabled=true;clear.disabled=true;zone.classList.remove('loaded');preview.removeAttribute('src');if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}input.value='';renderInfo();message('initial')}
-function isSupported(file){return !!file&&(['image/jpeg','image/png'].includes(file.type)||(!file.type&&/\.(jpe?g|png)$/i.test(file.name)))}
-function pdfName(name){const stem=(name||t('pasted')).replace(/\.[^.]+$/,'').replace(/[<>:"/\\|?*\x00-\x1f]/g,'_').replace(/[. ]+$/,'')||t('fallback');return stem+'.pdf'}
-function clipboardName(date){const pad=value=>String(value).padStart(2,'0');return 'clipboard-'+date.getFullYear()+pad(date.getMonth()+1)+pad(date.getDate())+'-'+pad(date.getHours())+pad(date.getMinutes())+pad(date.getSeconds())+'.pdf'}
-async function loadFile(file,multiple=false,{source='file',receivedAt}={}){
-  if(!isSupported(file)){message('unsupported',{error:true,kept:!!current});return}
-  // Capture the name once, before decoding, so repeated saves stay consistent.
-  const downloadName=source==='clipboard'?clipboardName(receivedAt||new Date()):pdfName(file.name);
-  const token=++generation;current=null;save.disabled=true;clear.disabled=false;zone.classList.remove('loaded');preview.removeAttribute('src');
-  if(previewUrl){URL.revokeObjectURL(previewUrl);previewUrl=null}
-  infoState={name:file.name};renderInfo();message('reading');
-  const url=URL.createObjectURL(file);
-  let failureReason='invalid';
-  try{
-    const img=new Image();img.src=url;await img.decode();if(token!==generation)return;
-    const width=img.naturalWidth,height=img.naturalHeight;
-    if(!width||!height)throw new Error('emptySize');
-    if(width*height>50000000)throw new Error('tooLarge');
-    failureReason='generic';
-    message('generating');await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)));if(token!==generation)return;
-    const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;
-    const ctx=canvas.getContext('2d');if(!ctx)throw new Error('noCanvas');
-    ctx.fillStyle='#fff';ctx.fillRect(0,0,width,height);ctx.drawImage(img,0,0);
-    // Lossless PNG embedding avoids an additional JPEG compression pass.
-    const scale=Math.min(0.75,14400/Math.max(width,height)),pw=width*scale,ph=height*scale;
-    const pdf=new window.jspdf.jsPDF({orientation:pw>ph?'landscape':'portrait',unit:'pt',format:[pw,ph],compress:true});
-    pdf.addImage(canvas,'PNG',0,0,pw,ph,undefined,'FAST');
-    pdf.setProperties({title:downloadName.replace(/\.pdf$/,''),creator:'Image to PDF'});
-    const blob=pdf.output('blob');canvas.width=0;canvas.height=0;
-    if(token!==generation)return;
-    current={blob,downloadName};previewUrl=url;preview.src=url;zone.classList.add('loaded');save.disabled=false;
-    infoState={name:file.name,width,height};renderInfo();message('ready',{multi:multiple});
-  }catch(error){if(token===generation){const reason=['emptySize','tooLarge','noCanvas'].includes(error.message)?error.message:failureReason;message('failed',{error:true,reason})}}
-  finally{if(previewUrl!==url)URL.revokeObjectURL(url)}
+function browserLanguage() {
+  const primary = (navigator.language || navigator.languages?.[0] || 'en').toLowerCase().split(/[-_]/)[0];
+  return primary === 'zh' ? 'zh' : primary === 'ja' ? 'ja' : 'en';
 }
-function acceptFiles(files,options={}){const list=Array.from(files||[]),file=list.find(isSupported);if(!file){message('noImage',{error:true,kept:!!current});return}loadFile(file,list.length>1,options)}
-zone.addEventListener('click',()=>input.click());
-zone.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();input.click()}});
-input.addEventListener('change',()=>{if(input.files.length)acceptFiles(input.files);input.value=''});
-document.addEventListener('dragover',event=>event.preventDefault());
-document.addEventListener('drop',event=>{event.preventDefault();dragDepth=0;zone.classList.remove('drag');if(zone.contains(event.target))acceptFiles(event.dataTransfer.files)});
-zone.addEventListener('dragenter',event=>{event.preventDefault();dragDepth++;zone.classList.add('drag')});
-zone.addEventListener('dragleave',()=>{dragDepth=Math.max(0,dragDepth-1);if(!dragDepth)zone.classList.remove('drag')});
-document.addEventListener('paste',event=>{
-  const data=event.clipboardData;if(!data)return;
-  const files=Array.from(data.files||[]);
-  for(const item of Array.from(data.items||[])){if(item.kind==='file'&&isSupported({type:item.type})){const file=item.getAsFile();if(file&&!files.length)files.push(file)}}
+function t(key, params = {}) {
+  return (translations[language][key] || translations.en[key] || key).replace(/\{(\w+)\}/g, (_, name) => params[name] ?? '');
+}
+function renderInfo() {
+  if (!pages.length) {
+    info.textContent = t('empty');
+  } else if (pages.length === 1) {
+    const p = pages[0];
+    info.textContent = (p.name || t('pasted')) + ' · ' + t('pixels', p);
+  } else {
+    info.textContent = t('pageCount', { count: pages.length });
+  }
+}
+function renderStatus() {
+  let text = t(statusState.key, { count: statusState.count, reason: statusState.reason ? t(statusState.reason) : '' });
+  if (statusState.skipped) text = t('skippedUnsupported') + ' ' + text;
+  if (statusState.kept) text += ' ' + t('kept');
+  status.textContent = text;
+  status.classList.toggle('error', statusState.error);
+}
+function message(key, options = {}) {
+  statusState = { key, error:false, kept:false, skipped:false, count:0, reason:null, ...options };
+  renderStatus();
+}
+function renderPages() {
+  const loaded = pages.length > 0;
+  zone.classList.toggle('loaded', loaded);
+  if (loaded) {
+    zone.removeAttribute('role');
+    zone.removeAttribute('tabindex');
+  } else {
+    zone.setAttribute('role', 'button');
+    zone.setAttribute('tabindex', '0');
+  }
+  pagesEl.classList.toggle('single', pages.length === 1);
+  pagesEl.textContent = '';
+  pages.forEach((page, index) => {
+    const card = document.createElement('div');
+    card.className = 'page';
+
+    const wrap = document.createElement('div');
+    wrap.className = 'thumb-wrap';
+    const img = document.createElement('img');
+    img.className = 'thumb';
+    img.draggable = false;
+    img.src = page.url;
+    img.alt = t('pageBadge', { index: index + 1 });
+    wrap.appendChild(img);
+
+    const foot = document.createElement('div');
+    foot.className = 'page-foot';
+    const num = document.createElement('span');
+    num.className = 'page-num';
+    num.textContent = '#' + (index + 1);
+    const meta = document.createElement('span');
+    meta.className = 'page-meta';
+    meta.textContent = page.width + '×' + page.height;
+    meta.title = (page.name || t('pasted')) + ' · ' + t('pixels', page);
+
+    const actions = document.createElement('div');
+    actions.className = 'page-actions';
+    if (pages.length > 1) {
+      const leftBtn = document.createElement('button');
+      leftBtn.type = 'button';
+      leftBtn.className = 'page-btn';
+      leftBtn.textContent = '‹';
+      leftBtn.disabled = index === 0;
+      leftBtn.setAttribute('aria-label', t('moveLeft', { index: index + 1 }));
+      leftBtn.title = t('moveLeft', { index: index + 1 });
+      leftBtn.addEventListener('click', event => { event.stopPropagation(); movePage(index, -1); });
+
+      const rightBtn = document.createElement('button');
+      rightBtn.type = 'button';
+      rightBtn.className = 'page-btn';
+      rightBtn.textContent = '›';
+      rightBtn.disabled = index === pages.length - 1;
+      rightBtn.setAttribute('aria-label', t('moveRight', { index: index + 1 }));
+      rightBtn.title = t('moveRight', { index: index + 1 });
+      rightBtn.addEventListener('click', event => { event.stopPropagation(); movePage(index, 1); });
+
+      actions.append(leftBtn, rightBtn);
+    }
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'page-btn remove';
+    removeBtn.textContent = '×';
+    removeBtn.setAttribute('aria-label', t('removePage', { index: index + 1 }));
+    removeBtn.title = t('removePage', { index: index + 1 });
+    removeBtn.addEventListener('click', event => { event.stopPropagation(); removePage(page.id); });
+    actions.appendChild(removeBtn);
+
+    foot.append(num, meta, actions);
+    card.append(wrap, foot);
+    pagesEl.appendChild(card);
+  });
+}
+function applyLanguage() {
+  language = languageSelect.value === 'auto' ? browserLanguage() : languageSelect.value;
+  document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll('[data-i18n-aria]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nAria)));
+  renderPages();
+  renderInfo();
+  renderStatus();
+}
+try {
+  const stored = localStorage.getItem(storageKey);
+  if (['auto', 'zh', 'ja', 'en'].includes(stored)) languageSelect.value = stored;
+} catch {}
+languageSelect.addEventListener('change', () => {
+  try { localStorage.setItem(storageKey, languageSelect.value); } catch {}
+  applyLanguage();
+});
+applyLanguage();
+if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById('pasteKey').textContent = '⌘';
+
+function reset() {
+  sessionGeneration++;
+  pdfGeneration++;
+  pendingReads = 0;
+  current = null;
+  for (const page of pages) URL.revokeObjectURL(page.url);
+  pages = [];
+  save.disabled = true;
+  clear.disabled = true;
+  input.value = '';
+  renderPages();
+  renderInfo();
+  message('initial');
+}
+function isSupported(file) {
+  return !!file && (['image/jpeg', 'image/png'].includes(file.type) || (!file.type && /\.(jpe?g|png)$/i.test(file.name)));
+}
+function pdfName(name) {
+  const stem = (name || t('pasted')).replace(/\.[^.]+$/, '').replace(/[<>:"/\\|?*\x00-\x1f]/g, '_').replace(/[. ]+$/, '') || t('fallback');
+  return stem + '.pdf';
+}
+function clipboardName(date) {
+  const pad = value => String(value).padStart(2, '0');
+  return 'clipboard-' + date.getFullYear() + pad(date.getMonth() + 1) + pad(date.getDate()) + '-' + pad(date.getHours()) + pad(date.getMinutes()) + pad(date.getSeconds()) + '.pdf';
+}
+function removePage(id) {
+  const index = pages.findIndex(page => page.id === id);
+  if (index === -1) return;
+  const [removed] = pages.splice(index, 1);
+  URL.revokeObjectURL(removed.url);
+  renderPages();
+  renderInfo();
+  rebuildPdf();
+  if (!pages.length) zone.focus();
+}
+function movePage(index, delta) {
+  const target = index + delta;
+  if (target < 0 || target >= pages.length) return;
+  const [moved] = pages.splice(index, 1);
+  pages.splice(target, 0, moved);
+  renderPages();
+  rebuildPdf();
+}
+async function rebuildPdf({ skipped = false } = {}) {
+  const token = ++pdfGeneration;
+  current = null;
+  save.disabled = true;
+  clear.disabled = pages.length === 0;
+  if (!pages.length) {
+    renderInfo();
+    message('initial');
+    return;
+  }
+  const snapshot = pages.slice();
+  message('generating', { skipped });
+  await new Promise(resolve => requestAnimationFrame(() => setTimeout(resolve, 0)));
+  if (token !== pdfGeneration) return;
+  const canvas = document.createElement('canvas');
+  let pdf = null;
+  try {
+    for (let i = 0; i < snapshot.length; i++) {
+      const page = snapshot[i];
+      const img = new Image();
+      img.src = page.url;
+      await img.decode();
+      if (token !== pdfGeneration) return;
+      canvas.width = page.width;
+      canvas.height = page.height;
+      const ctx = canvas.getContext('2d');
+      if (!ctx) throw new Error('noCanvas');
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, page.width, page.height);
+      ctx.drawImage(img, 0, 0);
+      // Lossless PNG embedding avoids an additional JPEG compression pass.
+      const scale = Math.min(0.75, 14400 / Math.max(page.width, page.height));
+      const pw = page.width * scale, ph = page.height * scale;
+      const orientation = pw > ph ? 'landscape' : 'portrait';
+      if (i === 0) {
+        pdf = new window.jspdf.jsPDF({ orientation, unit:'pt', format:[pw, ph], compress:true });
+      } else {
+        pdf.addPage([pw, ph], orientation);
+      }
+      pdf.addImage(canvas, 'PNG', 0, 0, pw, ph, undefined, 'FAST');
+      canvas.width = 0;
+      canvas.height = 0;
+      if (i + 1 < snapshot.length) {
+        await new Promise(resolve => setTimeout(resolve, 0));
+        if (token !== pdfGeneration) return;
+      }
+    }
+    const first = snapshot[0];
+    const downloadName = first.source === 'clipboard' ? clipboardName(first.receivedAt) : pdfName(first.name);
+    pdf.setProperties({ title: downloadName.replace(/\.pdf$/, ''), creator: 'Image to PDF' });
+    const blob = pdf.output('blob');
+    if (token !== pdfGeneration) return;
+    current = { blob, downloadName };
+    if (pendingReads === 0) {
+      save.disabled = false;
+      message(snapshot.length > 1 ? 'readyMulti' : 'ready', { count: snapshot.length, skipped });
+    }
+  } catch (error) {
+    if (token === pdfGeneration) {
+      const reason = error.message === 'noCanvas' ? 'noCanvas' : 'generic';
+      message('failed', { error: true, reason, kept: snapshot.length > 0 });
+    }
+  } finally {
+    canvas.width = 0;
+    canvas.height = 0;
+  }
+}
+async function processFiles(list, { source = 'file', receivedAt } = {}, countedRead = false) {
+  const token = sessionGeneration;
+  let accounted = countedRead;
+  const finishRead = () => {
+    if (accounted) {
+      accounted = false;
+      if (token === sessionGeneration) pendingReads = Math.max(0, pendingReads - 1);
+    }
+  };
+  try {
+    const supported = list.filter(isSupported);
+    if (!supported.length) {
+      finishRead();
+      if (token === sessionGeneration) {
+        message(list.length === 1 ? 'unsupported' : 'noImage', { error: true, kept: pages.length > 0 });
+      }
+      return;
+    }
+    const batchTime = receivedAt || new Date();
+    let added = 0;
+    let lastErrorReason = null;
+    clear.disabled = false;
+    message('reading');
+    for (const file of supported) {
+      if (token !== sessionGeneration) return;
+      const url = URL.createObjectURL(file);
+      let failureReason = 'invalid';
+      let keepUrl = false;
+      try {
+        const img = new Image();
+        img.src = url;
+        await img.decode();
+        if (token !== sessionGeneration) return;
+        const width = img.naturalWidth, height = img.naturalHeight;
+        if (!width || !height) throw new Error('emptySize');
+        if (width * height > 50000000) throw new Error('tooLarge');
+        pages.push({
+          id: nextPageId++,
+          file,
+          url,
+          name: file.name,
+          width,
+          height,
+          source,
+          receivedAt: batchTime
+        });
+        keepUrl = true;
+        added++;
+      } catch (error) {
+        lastErrorReason = ['emptySize', 'tooLarge'].includes(error.message) ? error.message : failureReason;
+      } finally {
+        if (!keepUrl) URL.revokeObjectURL(url);
+      }
+    }
+    if (token !== sessionGeneration) return;
+    finishRead();
+    const skipped = supported.length < list.length || !!lastErrorReason;
+    if (added > 0) {
+      renderPages();
+      renderInfo();
+      pagesEl.scrollTop = pagesEl.scrollHeight;
+      rebuildPdf({ skipped });
+    } else {
+      renderInfo();
+      clear.disabled = pages.length === 0;
+      save.disabled = !current || pendingReads > 0;
+      message('failed', { error: true, reason: lastErrorReason || 'invalid', kept: pages.length > 0 });
+    }
+  } finally {
+    finishRead();
+  }
+}
+function acceptFiles(files, options = {}) {
+  const list = Array.from(files || []);
+  const hasSupported = list.some(isSupported);
+  if (hasSupported) {
+    pendingReads++;
+    save.disabled = true;
+    clear.disabled = false;
+  }
+  addQueue = addQueue.then(() => processFiles(list, options, hasSupported));
+}
+
+zone.addEventListener('click', event => {
+  if (event.target.closest('.page')) return;
+  input.click();
+});
+zone.addEventListener('keydown', event => {
+  if (pages.length === 0 && (event.key === 'Enter' || event.key === ' ')) {
+    event.preventDefault();
+    input.click();
+  }
+});
+input.addEventListener('change', () => {
+  if (input.files.length) acceptFiles(input.files);
+  input.value = '';
+});
+document.addEventListener('dragover', event => event.preventDefault());
+document.addEventListener('drop', event => {
   event.preventDefault();
-  if(files.some(isSupported))acceptFiles(files,{source:'clipboard',receivedAt:new Date()});else message('noClipboard',{error:true,kept:!!current});
+  dragDepth = 0;
+  zone.classList.remove('drag');
+  if (zone.contains(event.target) && event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files.length) {
+    acceptFiles(event.dataTransfer.files);
+  }
 });
-clear.addEventListener('click',()=>{reset();zone.focus()});
-save.addEventListener('click',()=>{
-  if(!current)return;
-  const url=URL.createObjectURL(current.blob),link=document.createElement('a');
-  link.href=url;link.download=current.downloadName;document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);message('downloaded');
+zone.addEventListener('dragenter', event => {
+  event.preventDefault();
+  if (!event.dataTransfer || !Array.from(event.dataTransfer.types || []).includes('Files')) return;
+  dragDepth++;
+  zone.classList.add('drag');
 });
-zone.focus({preventScroll:true});
+zone.addEventListener('dragleave', () => {
+  dragDepth = Math.max(0, dragDepth - 1);
+  if (!dragDepth) zone.classList.remove('drag');
+});
+document.addEventListener('paste', event => {
+  const data = event.clipboardData;
+  if (!data) return;
+  const files = Array.from(data.files || []);
+  if (!files.length) {
+    for (const item of Array.from(data.items || [])) {
+      if (item.kind === 'file' && isSupported({ type: item.type })) {
+        const file = item.getAsFile();
+        if (file) files.push(file);
+      }
+    }
+  }
+  event.preventDefault();
+  if (files.some(isSupported)) {
+    acceptFiles(files, { source: 'clipboard', receivedAt: new Date() });
+  } else {
+    message('noClipboard', { error: true, kept: pages.length > 0 });
+  }
+});
+clear.addEventListener('click', () => {
+  reset();
+  zone.focus();
+});
+save.addEventListener('click', () => {
+  if (!current) return;
+  const url = URL.createObjectURL(current.blob), link = document.createElement('a');
+  link.href = url;
+  link.download = current.downloadName;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+  message('downloaded');
+});
+zone.focus({ preventScroll: true });
 
 </script>
 </body>
