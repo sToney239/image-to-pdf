@@ -19,7 +19,7 @@ The primary browser language determines the default. Lower-priority languages do
 
 Images are processed locally in the browser and never uploaded. Clipboard access happens only when you paste. The clipboard must contain image data; a path, URL or text alone cannot be converted.
 
-Each PDF page matches the corresponding image proportions by default, or you can switch **Page size** to **A4 (auto orientation)** to center-fit each image onto A4 with automatic portrait/landscape orientation. Transparent pixels become white. Rendered images are embedded losslessly as PNG without adding JPEG compression, so a PDF may be larger than the original JPEGs. Images above 50 megapixels are rejected to limit memory use. Downloads use the browser's usual save location or save dialog.
+For a single image, each PDF page matches the image proportions by default; when multiple images are added, **Page size** automatically defaults to **A4 (auto orientation)** to center-fit each image onto A4 with automatic portrait/landscape orientation (and can be switched manually at any time). Transparent pixels become white. Rendered images are embedded losslessly as PNG without adding JPEG compression, so a PDF may be larger than the original JPEGs. Images above 50 megapixels are rejected to limit memory use. Downloads use the browser's usual save location or save dialog.
 
 The output filename is based on the first page: a selected or dropped file retains its original base name (`photo.jpg` becomes `photo.pdf`), while a pasted image uses `clipboard-YYYYMMDD-HHmmss.pdf` with the local date and time when it was pasted. That name stays the same when the same PDF is saved again or the interface language changes. The browser handles any remaining filename collisions.
 

@@ -470,8 +470,8 @@ const info = document.getElementById('info'), status = document.getElementById('
 let sessionGeneration = 0, pdfGeneration = 0, nextPageId = 1, pendingReads = 0, current = null, dragDepth = 0;
 let pages = [], addQueue = Promise.resolve();
 let statusState = { key:'initial', error:false, kept:false, skipped:false, count:0, reason:null };
-let language = 'en', pageSize = 'fit';
-const storageKey = 'image-to-pdf-language', pageSizeKey = 'image-to-pdf-page-size';
+let language = 'en', pageSize = 'fit', manualPageSize = false;
+const storageKey = 'image-to-pdf-language';
 const A4_SHORT = 595.28, A4_LONG = 841.89, A4_MARGIN = 24;
 
 function browserLanguage() {
@@ -584,22 +584,22 @@ function applyLanguage() {
   renderInfo();
   renderStatus();
 }
+function syncDefaultPageSize() {
+  if (manualPageSize) return;
+  pageSize = pages.length > 1 ? 'a4' : 'fit';
+  pageSizeSelect.value = pageSize;
+}
 try {
   const stored = localStorage.getItem(storageKey);
   if (['auto', 'zh', 'ja', 'en'].includes(stored)) languageSelect.value = stored;
-  const storedSize = localStorage.getItem(pageSizeKey);
-  if (['fit', 'a4'].includes(storedSize)) {
-    pageSize = storedSize;
-    pageSizeSelect.value = storedSize;
-  }
 } catch {}
 languageSelect.addEventListener('change', () => {
   try { localStorage.setItem(storageKey, languageSelect.value); } catch {}
   applyLanguage();
 });
 pageSizeSelect.addEventListener('change', () => {
+  manualPageSize = true;
   pageSize = pageSizeSelect.value === 'a4' ? 'a4' : 'fit';
-  try { localStorage.setItem(pageSizeKey, pageSize); } catch {}
   if (pages.length) rebuildPdf();
 });
 applyLanguage();
@@ -609,9 +609,11 @@ function reset() {
   sessionGeneration++;
   pdfGeneration++;
   pendingReads = 0;
+  manualPageSize = false;
   current = null;
   for (const page of pages) URL.revokeObjectURL(page.url);
   pages = [];
+  syncDefaultPageSize();
   save.disabled = true;
   clear.disabled = true;
   input.value = '';
@@ -635,6 +637,8 @@ function removePage(id) {
   if (index === -1) return;
   const [removed] = pages.splice(index, 1);
   URL.revokeObjectURL(removed.url);
+  if (!pages.length) manualPageSize = false;
+  syncDefaultPageSize();
   renderPages();
   renderInfo();
   rebuildPdf();
@@ -790,6 +794,7 @@ async function processFiles(list, { source = 'file', receivedAt } = {}, countedR
     finishRead();
     const skipped = supported.length < list.length || !!lastErrorReason;
     if (added > 0) {
+      syncDefaultPageSize();
       renderPages();
       renderInfo();
       pagesEl.scrollTop = pagesEl.scrollHeight;
