@@ -6,7 +6,7 @@
 <meta name="referrer" content="no-referrer">
 <title>Image to PDF</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#22352e;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center;padding:36px 20px}main{width:min(100%,660px)}.tag{font-size:12px;letter-spacing:2px;color:#537465;margin:0 0 14px}h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;font-weight:650}.intro{margin:0 0 28px;color:#6c756f;font-size:15px;line-height:1.8}.card{background:white;border:1px solid #dfe5de;border-radius:22px;padding:24px;box-shadow:0 12px 40px #243a2410}.zone{position:relative;min-height:310px;border:2px dashed #c8d5c9;border-radius:14px;background:#fafcf9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}.zone:hover,.zone.drag{background:#edf6ee;border-color:#648d70}.zone:focus-visible,button:focus-visible{outline:3px solid #8bbc97;outline-offset:4px}.icon{width:56px;height:56px;border-radius:16px;background:#e6f0e6;display:grid;place-items:center;color:#457254}.icon svg{width:28px;height:28px}.prompt{font-size:18px;font-weight:600}.hint{font-size:13px;color:#788079;line-height:1.9}.hint kbd{font-family:inherit;background:white;border:1px solid #dce3db;border-radius:4px;padding:2px 5px;color:#536458}.zone.loaded{padding:16px;gap:14px;justify-content:flex-start}.zone.loaded .empty{display:none}.pages{display:none;width:100%;max-height:420px;overflow-y:auto;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));padding:2px}.zone.loaded .pages{display:grid}.pages.single{grid-template-columns:minmax(0,1fr);justify-items:center}.page{position:relative;display:flex;flex-direction:column;gap:8px;background:white;border:1px solid #dfe5de;border-radius:10px;padding:8px;text-align:left;cursor:default}.pages.single .page{width:min(100%,340px)}.thumb-wrap{display:flex;align-items:center;justify-content:center;background:#fafcf9;border-radius:6px;overflow:hidden;height:124px}.pages.single .thumb-wrap{height:auto;min-height:140px;max-height:240px}.thumb{display:block;max-width:100%;max-height:100%;object-fit:contain;user-select:none}.pages.single .thumb{max-height:240px}.page-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#5b685f}.page-num{font-weight:600;color:#2e6144;white-space:nowrap}.page-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#788079;font-size:11px;flex:1}.page-actions{display:flex;gap:4px}.page-btn{padding:2px 7px;border-radius:6px;font-size:12px;line-height:1.4;border:1px solid #dfe5de;background:#fafcf9;color:#536458}.page-btn:hover:not(:disabled){background:#edf6ee;border-color:#648d70}.page-btn.remove:hover:not(:disabled){background:#fdf0ee;border-color:#d8978f;color:#b44336}.add-more{display:none;font:inherit;font-size:12px;color:#536458;background:#edf6ee;border:1px dashed #9ab9a1;border-radius:999px;padding:7px 14px;cursor:pointer}.add-more:hover{background:#e1f0e3;border-color:#648d70}.zone.loaded .add-more{display:inline-flex;align-items:center;gap:6px}.info{min-height:24px;margin:18px 0 8px;font-size:13px;color:#5b685f;overflow-wrap:anywhere}#status{font-size:13px;line-height:1.6;min-height:23px;color:#65806d;margin:0 0 16px}#status.error{color:#b44336}.actions{display:flex;gap:12px}button{font:inherit;border-radius:10px;padding:13px 18px;cursor:pointer;border:1px solid #dfe5de;background:white;color:#5b685f}.save{flex:1;background:#2e6144;color:white;border-color:#2e6144;font-weight:600}.save:hover:not(:disabled){background:#245237}button:disabled{cursor:default;opacity:.45}.foot{margin:20px 0 0;text-align:center;font-size:12px;color:#7b847d;line-height:1.8}.small{font-size:12px;color:#8a928b;margin-top:8px}@media(max-width:480px){body{padding:24px 16px}h1{font-size:30px}.card{padding:16px}.zone{min-height:260px;padding:18px}.prompt{font-size:16px}.pages{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
+*{box-sizing:border-box}body{margin:0;background:#f5f6f3;color:#22352e;font-family:system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;min-height:100vh;display:grid;place-items:center;padding:36px 20px}main{width:min(100%,660px)}.tag{font-size:12px;letter-spacing:2px;color:#537465;margin:0 0 14px}h1{font-size:36px;letter-spacing:-1px;margin:0 0 12px;font-weight:650}.intro{margin:0 0 28px;color:#6c756f;font-size:15px;line-height:1.8}.card{background:white;border:1px solid #dfe5de;border-radius:22px;padding:24px;box-shadow:0 12px 40px #243a2410}.zone{position:relative;min-height:310px;border:2px dashed #c8d5c9;border-radius:14px;background:#fafcf9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:26px;cursor:pointer;text-align:center;transition:background .15s,border-color .15s}.zone:hover,.zone.drag{background:#edf6ee;border-color:#648d70}.zone:focus-visible,button:focus-visible{outline:3px solid #8bbc97;outline-offset:4px}.icon{width:56px;height:56px;border-radius:16px;background:#e6f0e6;display:grid;place-items:center;color:#457254}.icon svg{width:28px;height:28px}.prompt{font-size:18px;font-weight:600}.hint{font-size:13px;color:#788079;line-height:1.9}.hint kbd{font-family:inherit;background:white;border:1px solid #dce3db;border-radius:4px;padding:2px 5px;color:#536458}.zone.loaded{padding:16px;gap:14px;justify-content:flex-start}.zone.loaded .empty{display:none}.pages{display:none;width:100%;max-height:420px;overflow-y:auto;gap:12px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));padding:2px}.zone.loaded .pages{display:grid}.pages.single{grid-template-columns:minmax(0,1fr);justify-items:center}.page{position:relative;display:flex;flex-direction:column;gap:8px;background:white;border:1px solid #dfe5de;border-radius:10px;padding:8px;text-align:left;cursor:default}.pages.single .page{width:min(100%,340px)}.thumb-wrap{display:flex;align-items:center;justify-content:center;background:#fafcf9;border-radius:6px;overflow:hidden;height:124px}.pages.single .thumb-wrap{height:auto;min-height:140px;max-height:240px}.thumb{display:block;max-width:100%;max-height:100%;object-fit:contain;user-select:none}.pages.single .thumb{max-height:240px}.page-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:12px;color:#5b685f}.page-num{font-weight:600;color:#2e6144;white-space:nowrap}.page-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#788079;font-size:11px;flex:1}.page-actions{display:flex;gap:4px}.page-btn{padding:2px 7px;border-radius:6px;font-size:12px;line-height:1.4;border:1px solid #dfe5de;background:#fafcf9;color:#536458}.page-btn:hover:not(:disabled){background:#edf6ee;border-color:#648d70}.page-btn.remove:hover:not(:disabled){background:#fdf0ee;border-color:#d8978f;color:#b44336}.add-more{display:none;font:inherit;font-size:12px;color:#536458;background:#edf6ee;border:1px dashed #9ab9a1;border-radius:999px;padding:7px 14px;cursor:pointer}.add-more:hover{background:#e1f0e3;border-color:#648d70}.zone.loaded .add-more{display:inline-flex;align-items:center;gap:6px}.meta-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 8px}.info{min-height:24px;font-size:13px;color:#5b685f;overflow-wrap:anywhere}.size-opt{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#536458}.size-opt select{max-width:none}#status{font-size:13px;line-height:1.6;min-height:23px;color:#65806d;margin:0 0 16px}#status.error{color:#b44336}.actions{display:flex;gap:12px}button{font:inherit;border-radius:10px;padding:13px 18px;cursor:pointer;border:1px solid #dfe5de;background:white;color:#5b685f}.save{flex:1;background:#2e6144;color:white;border-color:#2e6144;font-weight:600}.save:hover:not(:disabled){background:#245237}button:disabled{cursor:default;opacity:.45}.foot{margin:20px 0 0;text-align:center;font-size:12px;color:#7b847d;line-height:1.8}.small{font-size:12px;color:#8a928b;margin-top:8px}@media(max-width:480px){body{padding:24px 16px}h1{font-size:30px}.card{padding:16px}.zone{min-height:260px;padding:18px}.prompt{font-size:16px}.pages{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:16px}.top .tag{margin:0}select{font:inherit;font-size:12px;color:#536458;background:white;border:1px solid #dfe5de;border-radius:8px;padding:7px 9px;max-width:150px}select:focus-visible{outline:3px solid #8bbc97;outline-offset:3px}
 </style>
 </head>
@@ -23,11 +23,11 @@
 <div id="pages" class="pages"></div>
 <button type="button" id="addMore" class="add-more" data-i18n="addMore">Click, drop, or paste more images to add pages</button>
 </div>
-<div id="info" class="info">No image selected</div>
+<div class="meta-row"><div id="info" class="info">No image selected</div><label class="size-opt"><span data-i18n="pageSizeLabel">Page size</span><select id="pageSize" data-i18n-aria="pageSizeLabel" aria-label="Page size"><option value="fit" data-i18n="sizeFit">Match image</option><option value="a4" data-i18n="sizeA4">A4 (auto orientation)</option></select></label></div>
 <p id="status" role="status" aria-live="polite">Add one or more images, then use the button below to save.</p>
 <div class="actions"><button id="save" class="save" data-i18n="save" disabled>Save PDF</button><button id="clear" data-i18n="clear" disabled>Clear</button></div>
 </section>
-<p class="foot"><span data-i18n="intro">Add or paste one or more images and save them as a multi-page PDF.</span><br><span data-i18n="privacy">Images stay in your browser and are never uploaded.</span><br><span data-i18n="transparency">Transparent PNG backgrounds become white.</span><br><span data-i18n="footer">Each PDF page follows its image proportions.</span></p>
+<p class="foot"><span data-i18n="intro">Add or paste one or more images and save them as a multi-page PDF.</span><br><span data-i18n="privacy">Images stay in your browser and are never uploaded.</span><br><span data-i18n="transparency">Transparent PNG backgrounds become white.</span><br><span data-i18n="footer">Pages match each image by default, or can fit A4 with auto orientation.</span></p>
 </main>
 <script>
 /** @license
@@ -414,7 +414,8 @@ const translations = {
     language:'界面语言', auto:'自动', tool:'图片转换工具', zone:'点击选择 JPG 或 PNG 图片，也可拖入或粘贴图片',
     prompt:'拖入图片，或点击这里选择', formats:'支持 JPG / PNG', pasteBefore:'也可以在此页面按', pasteAfter:'粘贴截图或图片',
     addMore:'点击、拖入或继续粘贴图片以追加页面', save:'保存 PDF', clear:'清空',
-    privacy:'图片只在当前浏览器处理，不上传。', transparency:'PNG 的透明背景会转换为白色。', footer:'PDF 每页尺寸按对应图片比例生成。',
+    privacy:'图片只在当前浏览器处理，不上传。', transparency:'PNG 的透明背景会转换为白色。', footer:'默认按图片比例生成页面，也可切换为 A4（自动横/竖向）。',
+    pageSizeLabel:'页面尺寸', sizeFit:'按图片原比例', sizeA4:'A4（自动横/竖向）',
     empty:'尚未选择图片', initial:'添加图片后可继续粘贴或追加，最后点击下方按钮保存。', reading:'正在读取图片…', generating:'正在生成 PDF…',
     ready:'PDF 已准备好，可以保存。', readyMulti:'已合成 {count} 页 PDF，可以保存。',
     skippedUnsupported:'部分无法读取或不支持的文件已跳过。', downloaded:'已发起 PDF 下载，请查看浏览器下载列表或保存对话框。',
@@ -431,7 +432,8 @@ const translations = {
     language:'表示言語', auto:'自動', tool:'画像変換ツール', zone:'クリックして JPG または PNG を選択、または画像をドロップ・貼り付け',
     prompt:'画像をドロップ、またはクリックして選択', formats:'JPG / PNG に対応', pasteBefore:'このページで', pasteAfter:'を押してスクリーンショットや画像を貼り付け',
     addMore:'クリック・ドロップ・貼り付けでページを追加', save:'PDF を保存', clear:'クリア',
-    privacy:'画像はブラウザー内で処理され、アップロードされません。', transparency:'PNG の透明な背景は白に変換されます。', footer:'PDF の各ページは対応する画像の縦横比に合わせます。',
+    privacy:'画像はブラウザー内で処理され、アップロードされません。', transparency:'PNG の透明な背景は白に変換されます。', footer:'既定では画像の縦横比に合わせ、A4（自動縦横）への切り替えも可能です。',
+    pageSizeLabel:'ページサイズ', sizeFit:'画像の縦横比に合わせる', sizeA4:'A4（自動縦横）',
     empty:'画像が選択されていません', initial:'画像を追加した後も続けて貼り付けでき、下のボタンで保存できます。', reading:'画像を読み込み中…', generating:'PDF を作成中…',
     ready:'PDF の準備ができました。保存できます。', readyMulti:'{count} ページの PDF が完成しました。保存できます。',
     skippedUnsupported:'非対応または読み込めないファイルはスキップされました。', downloaded:'PDF のダウンロードを開始しました。ダウンロード一覧または保存ダイアログをご確認ください。',
@@ -448,7 +450,8 @@ const translations = {
     language:'Interface language', auto:'Auto', tool:'Image converter', zone:'Choose JPG or PNG images, or drop or paste images',
     prompt:'Drop images, or click to choose', formats:'Supports JPG / PNG', pasteBefore:'You can also press', pasteAfter:'on this page to paste screenshots or images',
     addMore:'Click, drop, or paste more images to add pages', save:'Save PDF', clear:'Clear',
-    privacy:'Images stay in your browser and are never uploaded.', transparency:'Transparent PNG backgrounds become white.', footer:'Each PDF page follows its image proportions.',
+    privacy:'Images stay in your browser and are never uploaded.', transparency:'Transparent PNG backgrounds become white.', footer:'Pages match each image by default, or can fit A4 with auto orientation.',
+    pageSizeLabel:'Page size', sizeFit:'Match image', sizeA4:'A4 (auto orientation)',
     empty:'No image selected', initial:'Add one or more images, then use the button below to save.', reading:'Reading image…', generating:'Creating PDF…',
     ready:'Your PDF is ready to save.', readyMulti:'Your {count}-page PDF is ready to save.',
     skippedUnsupported:'Some unsupported or unreadable files were skipped.', downloaded:'PDF download started. Check your browser downloads or save dialog.',
@@ -463,12 +466,13 @@ const translations = {
 };
 
 const zone = document.getElementById('zone'), input = document.getElementById('file'), pagesEl = document.getElementById('pages');
-const info = document.getElementById('info'), status = document.getElementById('status'), save = document.getElementById('save'), clear = document.getElementById('clear'), languageSelect = document.getElementById('language');
+const info = document.getElementById('info'), status = document.getElementById('status'), save = document.getElementById('save'), clear = document.getElementById('clear'), languageSelect = document.getElementById('language'), pageSizeSelect = document.getElementById('pageSize');
 let sessionGeneration = 0, pdfGeneration = 0, nextPageId = 1, pendingReads = 0, current = null, dragDepth = 0;
 let pages = [], addQueue = Promise.resolve();
 let statusState = { key:'initial', error:false, kept:false, skipped:false, count:0, reason:null };
-let language = 'en';
-const storageKey = 'image-to-pdf-language';
+let language = 'en', pageSize = 'fit';
+const storageKey = 'image-to-pdf-language', pageSizeKey = 'image-to-pdf-page-size';
+const A4_SHORT = 595.28, A4_LONG = 841.89, A4_MARGIN = 24;
 
 function browserLanguage() {
   const primary = (navigator.language || navigator.languages?.[0] || 'en').toLowerCase().split(/[-_]/)[0];
@@ -583,10 +587,20 @@ function applyLanguage() {
 try {
   const stored = localStorage.getItem(storageKey);
   if (['auto', 'zh', 'ja', 'en'].includes(stored)) languageSelect.value = stored;
+  const storedSize = localStorage.getItem(pageSizeKey);
+  if (['fit', 'a4'].includes(storedSize)) {
+    pageSize = storedSize;
+    pageSizeSelect.value = storedSize;
+  }
 } catch {}
 languageSelect.addEventListener('change', () => {
   try { localStorage.setItem(storageKey, languageSelect.value); } catch {}
   applyLanguage();
+});
+pageSizeSelect.addEventListener('change', () => {
+  pageSize = pageSizeSelect.value === 'a4' ? 'a4' : 'fit';
+  try { localStorage.setItem(pageSizeKey, pageSize); } catch {}
+  if (pages.length) rebuildPdf();
 });
 applyLanguage();
 if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById('pasteKey').textContent = '⌘';
@@ -665,15 +679,32 @@ async function rebuildPdf({ skipped = false } = {}) {
       ctx.fillRect(0, 0, page.width, page.height);
       ctx.drawImage(img, 0, 0);
       // Lossless PNG embedding avoids an additional JPEG compression pass.
-      const scale = Math.min(0.75, 14400 / Math.max(page.width, page.height));
-      const pw = page.width * scale, ph = page.height * scale;
-      const orientation = pw > ph ? 'landscape' : 'portrait';
+      const landscape = page.width > page.height;
+      const orientation = landscape ? 'landscape' : 'portrait';
+      let pw, ph, drawX, drawY, drawW, drawH;
+      if (pageSize === 'a4') {
+        pw = landscape ? A4_LONG : A4_SHORT;
+        ph = landscape ? A4_SHORT : A4_LONG;
+        const fitScale = Math.min((pw - A4_MARGIN * 2) / page.width, (ph - A4_MARGIN * 2) / page.height);
+        drawW = page.width * fitScale;
+        drawH = page.height * fitScale;
+        drawX = (pw - drawW) / 2;
+        drawY = (ph - drawH) / 2;
+      } else {
+        const scale = Math.min(0.75, 14400 / Math.max(page.width, page.height));
+        pw = page.width * scale;
+        ph = page.height * scale;
+        drawX = 0;
+        drawY = 0;
+        drawW = pw;
+        drawH = ph;
+      }
       if (i === 0) {
         pdf = new window.jspdf.jsPDF({ orientation, unit:'pt', format:[pw, ph], compress:true });
       } else {
         pdf.addPage([pw, ph], orientation);
       }
-      pdf.addImage(canvas, 'PNG', 0, 0, pw, ph, undefined, 'FAST');
+      pdf.addImage(canvas, 'PNG', drawX, drawY, drawW, drawH, undefined, 'FAST');
       canvas.width = 0;
       canvas.height = 0;
       if (i + 1 < snapshot.length) {

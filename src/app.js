@@ -6,7 +6,8 @@ const translations = {
     language:'界面语言', auto:'自动', tool:'图片转换工具', zone:'点击选择 JPG 或 PNG 图片，也可拖入或粘贴图片',
     prompt:'拖入图片，或点击这里选择', formats:'支持 JPG / PNG', pasteBefore:'也可以在此页面按', pasteAfter:'粘贴截图或图片',
     addMore:'点击、拖入或继续粘贴图片以追加页面', save:'保存 PDF', clear:'清空',
-    privacy:'图片只在当前浏览器处理，不上传。', transparency:'PNG 的透明背景会转换为白色。', footer:'PDF 每页尺寸按对应图片比例生成。',
+    privacy:'图片只在当前浏览器处理，不上传。', transparency:'PNG 的透明背景会转换为白色。', footer:'默认按图片比例生成页面，也可切换为 A4（自动横/竖向）。',
+    pageSizeLabel:'页面尺寸', sizeFit:'按图片原比例', sizeA4:'A4（自动横/竖向）',
     empty:'尚未选择图片', initial:'添加图片后可继续粘贴或追加，最后点击下方按钮保存。', reading:'正在读取图片…', generating:'正在生成 PDF…',
     ready:'PDF 已准备好，可以保存。', readyMulti:'已合成 {count} 页 PDF，可以保存。',
     skippedUnsupported:'部分无法读取或不支持的文件已跳过。', downloaded:'已发起 PDF 下载，请查看浏览器下载列表或保存对话框。',
@@ -23,7 +24,8 @@ const translations = {
     language:'表示言語', auto:'自動', tool:'画像変換ツール', zone:'クリックして JPG または PNG を選択、または画像をドロップ・貼り付け',
     prompt:'画像をドロップ、またはクリックして選択', formats:'JPG / PNG に対応', pasteBefore:'このページで', pasteAfter:'を押してスクリーンショットや画像を貼り付け',
     addMore:'クリック・ドロップ・貼り付けでページを追加', save:'PDF を保存', clear:'クリア',
-    privacy:'画像はブラウザー内で処理され、アップロードされません。', transparency:'PNG の透明な背景は白に変換されます。', footer:'PDF の各ページは対応する画像の縦横比に合わせます。',
+    privacy:'画像はブラウザー内で処理され、アップロードされません。', transparency:'PNG の透明な背景は白に変換されます。', footer:'既定では画像の縦横比に合わせ、A4（自動縦横）への切り替えも可能です。',
+    pageSizeLabel:'ページサイズ', sizeFit:'画像の縦横比に合わせる', sizeA4:'A4（自動縦横）',
     empty:'画像が選択されていません', initial:'画像を追加した後も続けて貼り付けでき、下のボタンで保存できます。', reading:'画像を読み込み中…', generating:'PDF を作成中…',
     ready:'PDF の準備ができました。保存できます。', readyMulti:'{count} ページの PDF が完成しました。保存できます。',
     skippedUnsupported:'非対応または読み込めないファイルはスキップされました。', downloaded:'PDF のダウンロードを開始しました。ダウンロード一覧または保存ダイアログをご確認ください。',
@@ -40,7 +42,8 @@ const translations = {
     language:'Interface language', auto:'Auto', tool:'Image converter', zone:'Choose JPG or PNG images, or drop or paste images',
     prompt:'Drop images, or click to choose', formats:'Supports JPG / PNG', pasteBefore:'You can also press', pasteAfter:'on this page to paste screenshots or images',
     addMore:'Click, drop, or paste more images to add pages', save:'Save PDF', clear:'Clear',
-    privacy:'Images stay in your browser and are never uploaded.', transparency:'Transparent PNG backgrounds become white.', footer:'Each PDF page follows its image proportions.',
+    privacy:'Images stay in your browser and are never uploaded.', transparency:'Transparent PNG backgrounds become white.', footer:'Pages match each image by default, or can fit A4 with auto orientation.',
+    pageSizeLabel:'Page size', sizeFit:'Match image', sizeA4:'A4 (auto orientation)',
     empty:'No image selected', initial:'Add one or more images, then use the button below to save.', reading:'Reading image…', generating:'Creating PDF…',
     ready:'Your PDF is ready to save.', readyMulti:'Your {count}-page PDF is ready to save.',
     skippedUnsupported:'Some unsupported or unreadable files were skipped.', downloaded:'PDF download started. Check your browser downloads or save dialog.',
@@ -55,12 +58,13 @@ const translations = {
 };
 
 const zone = document.getElementById('zone'), input = document.getElementById('file'), pagesEl = document.getElementById('pages');
-const info = document.getElementById('info'), status = document.getElementById('status'), save = document.getElementById('save'), clear = document.getElementById('clear'), languageSelect = document.getElementById('language');
+const info = document.getElementById('info'), status = document.getElementById('status'), save = document.getElementById('save'), clear = document.getElementById('clear'), languageSelect = document.getElementById('language'), pageSizeSelect = document.getElementById('pageSize');
 let sessionGeneration = 0, pdfGeneration = 0, nextPageId = 1, pendingReads = 0, current = null, dragDepth = 0;
 let pages = [], addQueue = Promise.resolve();
 let statusState = { key:'initial', error:false, kept:false, skipped:false, count:0, reason:null };
-let language = 'en';
-const storageKey = 'image-to-pdf-language';
+let language = 'en', pageSize = 'fit';
+const storageKey = 'image-to-pdf-language', pageSizeKey = 'image-to-pdf-page-size';
+const A4_SHORT = 595.28, A4_LONG = 841.89, A4_MARGIN = 24;
 
 function browserLanguage() {
   const primary = (navigator.language || navigator.languages?.[0] || 'en').toLowerCase().split(/[-_]/)[0];
@@ -175,10 +179,20 @@ function applyLanguage() {
 try {
   const stored = localStorage.getItem(storageKey);
   if (['auto', 'zh', 'ja', 'en'].includes(stored)) languageSelect.value = stored;
+  const storedSize = localStorage.getItem(pageSizeKey);
+  if (['fit', 'a4'].includes(storedSize)) {
+    pageSize = storedSize;
+    pageSizeSelect.value = storedSize;
+  }
 } catch {}
 languageSelect.addEventListener('change', () => {
   try { localStorage.setItem(storageKey, languageSelect.value); } catch {}
   applyLanguage();
+});
+pageSizeSelect.addEventListener('change', () => {
+  pageSize = pageSizeSelect.value === 'a4' ? 'a4' : 'fit';
+  try { localStorage.setItem(pageSizeKey, pageSize); } catch {}
+  if (pages.length) rebuildPdf();
 });
 applyLanguage();
 if (/Mac|iPhone|iPad/.test(navigator.platform)) document.getElementById('pasteKey').textContent = '⌘';
@@ -257,15 +271,32 @@ async function rebuildPdf({ skipped = false } = {}) {
       ctx.fillRect(0, 0, page.width, page.height);
       ctx.drawImage(img, 0, 0);
       // Lossless PNG embedding avoids an additional JPEG compression pass.
-      const scale = Math.min(0.75, 14400 / Math.max(page.width, page.height));
-      const pw = page.width * scale, ph = page.height * scale;
-      const orientation = pw > ph ? 'landscape' : 'portrait';
+      const landscape = page.width > page.height;
+      const orientation = landscape ? 'landscape' : 'portrait';
+      let pw, ph, drawX, drawY, drawW, drawH;
+      if (pageSize === 'a4') {
+        pw = landscape ? A4_LONG : A4_SHORT;
+        ph = landscape ? A4_SHORT : A4_LONG;
+        const fitScale = Math.min((pw - A4_MARGIN * 2) / page.width, (ph - A4_MARGIN * 2) / page.height);
+        drawW = page.width * fitScale;
+        drawH = page.height * fitScale;
+        drawX = (pw - drawW) / 2;
+        drawY = (ph - drawH) / 2;
+      } else {
+        const scale = Math.min(0.75, 14400 / Math.max(page.width, page.height));
+        pw = page.width * scale;
+        ph = page.height * scale;
+        drawX = 0;
+        drawY = 0;
+        drawW = pw;
+        drawH = ph;
+      }
       if (i === 0) {
         pdf = new window.jspdf.jsPDF({ orientation, unit:'pt', format:[pw, ph], compress:true });
       } else {
         pdf.addPage([pw, ph], orientation);
       }
-      pdf.addImage(canvas, 'PNG', 0, 0, pw, ph, undefined, 'FAST');
+      pdf.addImage(canvas, 'PNG', drawX, drawY, drawW, drawH, undefined, 'FAST');
       canvas.width = 0;
       canvas.height = 0;
       if (i + 1 < snapshot.length) {
